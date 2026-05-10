@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanushaj — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0c0b09;--bg-warm:#1a1814;--bg-card:#232019;--bg-hover:#2a2720;
+  --sand:#c4a97d;--sand-lt:#d4bc94;--cream:#f5f0e8;
+  --muted:#8a8070;--dim:#5a5347;
+  --border:rgba(196,169,125,.15);--border-a:rgba(196,169,125,.4);
+  --green:#5a9e6f;--red:#c45a5a;--amber:#c4a05a;
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.25,0,.15,1);
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--bg);color:var(--cream);min-height:100vh;display:flex}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar{width:240px;background:var(--bg-warm);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:10}
+.sidebar-logo{padding:2rem 1.5rem 1.5rem;border-bottom:1px solid var(--border)}
+.sidebar-logo h1{font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--sand)}
+.sidebar-logo p{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:.25rem}
+
+.sidebar-nav{padding:1rem 0;flex:1}
+.nav-section{padding:.5rem 1.5rem;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-top:.8rem}
+.nav-item{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.5rem;font-size:.82rem;font-weight:300;color:var(--muted);cursor:pointer;transition:all .2s;text-decoration:none;border-left:2px solid transparent}
+.nav-item:hover{color:var(--cream);background:rgba(196,169,125,.04)}
+.nav-item.active{color:var(--sand);border-left-color:var(--sand);background:rgba(196,169,125,.06)}
+.nav-item svg{width:16px;height:16px;opacity:.6}
+.nav-item.active svg{opacity:1}
+
+.sidebar-footer{padding:1.2rem 1.5rem;border-top:1px solid var(--border);font-size:.72rem;color:var(--dim)}
+.sidebar-footer .staff-name{color:var(--cream);font-weight:400}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:240px;flex:1;padding:2.5rem}
+.main-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.main-title{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--cream)}
+.main-subtitle{font-size:.78rem;color:var(--muted);margin-top:.3rem;font-weight:300}
+
+/* ═══ CARDS ═══ */
+.card{background:var(--bg-warm);border:1px solid var(--border);padding:1.8rem;margin-bottom:1.5rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.card-title{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:var(--cream)}
+.card-badge{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border:1px solid var(--border-a);color:var(--sand)}
+
+/* ═══ TABLE ═══ */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--border);font-weight:400}
+tbody td{padding:.9rem 1rem;border-bottom:1px solid var(--border);font-size:.85rem;font-weight:300;color:var(--cream);vertical-align:middle}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--bg-hover)}
+tbody tr:last-child td{border-bottom:none}
+
+/* ═══ INPUTS ═══ */
+.input,.select{
+  width:100%;padding:.65rem .8rem;background:var(--bg-card);border:1px solid var(--border);
+  color:var(--cream);font-family:var(--sans);font-size:.82rem;font-weight:300;
+  outline:none;transition:border-color .3s;
+}
+.input:focus,.select:focus{border-color:var(--sand)}
+.input-sm{max-width:120px}
+.input-price{max-width:100px;text-align:right}
+.select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238a8070' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center}
+.select option{background:var(--bg-warm);color:var(--cream)}
+
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+
+.input-row{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  font-family:var(--sans);font-size:.6rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;
+  padding:.7rem 1.4rem;cursor:pointer;transition:all .3s var(--ease);border:none;
+}
+.btn-primary{background:var(--sand);color:var(--bg)}
+.btn-primary:hover{background:var(--sand-lt)}
+.btn-outline{background:none;border:1px solid var(--border-a);color:var(--sand)}
+.btn-outline:hover{background:rgba(196,169,125,.06)}
+.btn-danger{background:none;border:1px solid rgba(196,90,90,.4);color:var(--red)}
+.btn-danger:hover{background:rgba(196,90,90,.06)}
+.btn-sm{padding:.5rem 1rem;font-size:.55rem}
+.btn-icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .3s;font-size:.85rem;padding:0}
+.btn-icon:hover{border-color:var(--sand);color:var(--sand)}
+.btn-icon.danger:hover{border-color:var(--red);color:var(--red)}
+
+/* ═══ SEASON CARDS ═══ */
+.season-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+.season-card{background:var(--bg-card);border:1px solid var(--border);padding:1.4rem;transition:border-color .3s}
+.season-card:hover{border-color:var(--border-a)}
+.season-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.season-name{font-family:var(--serif);font-size:1.1rem;color:var(--cream)}
+.season-tag{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;padding:2px 8px;background:rgba(196,169,125,.1);color:var(--sand)}
+.season-fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem}
+.season-actions{display:flex;gap:.5rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border);justify-content:flex-end}
+
+/* Pricing grid inside season */
+.pricing-grid{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border)}
+.pricing-grid-title{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.pricing-row{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(196,169,125,.08)}
+.pricing-row:last-child{border-bottom:none}
+.pricing-room-name{font-size:.82rem;font-weight:300;color:var(--cream)}
+.pricing-input-wrap{display:flex;align-items:center;gap:.3rem}
+.pricing-input-wrap .eur{font-size:.75rem;color:var(--dim)}
+
+/* ═══ STATUS BADGE ═══ */
+.status{display:inline-block;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px}
+.status-active{background:rgba(90,158,111,.12);color:var(--green)}
+.status-upcoming{background:rgba(196,160,90,.12);color:var(--amber)}
+.status-past{background:rgba(90,83,71,.2);color:var(--dim)}
+
+/* ═══ ADD SEASON FORM ═══ */
+.add-form{display:none;background:var(--bg-card);border:1px solid var(--sand);padding:1.5rem;margin-bottom:1.5rem}
+.add-form.visible{display:block}
+.add-form-title{font-family:var(--serif);font-size:1.1rem;color:var(--sand);margin-bottom:1.2rem}
+.add-form-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--bg-card);border:1px solid var(--green);color:var(--green);padding:.8rem 1.4rem;font-size:.78rem;font-weight:300;transform:translateY(100px);opacity:0;transition:all .4s var(--ease);z-index:100}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .sidebar{width:60px;overflow:hidden}
+  .sidebar-logo h1,.sidebar-logo p,.nav-section,.nav-item span,.sidebar-footer{display:none}
+  .sidebar-logo{padding:1.2rem .8rem}
+  .nav-item{padding:.7rem;justify-content:center}
+  .main{margin-left:60px;padding:1.5rem}
+  .season-fields,.add-form-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .season-fields,.add-form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>Tanushaj</h1>
+    <p>Admin Panel</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Management</div>
+    <a class="nav-item active" onclick="showPage('seasons')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Seasons & Pricing</span>
+    </a>
+    <a class="nav-item" onclick="showPage('rooms')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Rooms</span>
+    </a>
+    <a class="nav-item" onclick="showPage('bookings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Bookings</span>
+    </a>
+    <div class="nav-section">Settings</div>
+    <a class="nav-item" onclick="showPage('policies')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Policies</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="staff-name">Reception Staff</div>
+    tanushaj-beachresort.com
+  </div>
+</aside>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div class="main">
+
+  <!-- SEASONS & PRICING PAGE -->
+  <div id="page-seasons">
+    <div class="main-header">
+      <div>
+        <h2 class="main-title">Seasons & Pricing</h2>
+        <p class="main-subtitle">Manage seasonal dates, minimum night stays, and room pricing.</p>
+      </div>
+      <button class="btn btn-primary" onclick="toggleAddForm()">+ Add Season</button>
+    </div>
+
+    <!-- Add Season Form -->
+    <div class="add-form" id="addForm">
+      <div class="add-form-title">New Season</div>
+      <div class="add-form-grid">
+        <div class="field"><label>Season Name</label><input class="input" id="newName" placeholder="e.g. Peak Summer"></div>
+        <div class="field"><label>Start Date</label><input class="input" type="date" id="newStart"></div>
+        <div class="field"><label>End Date</label><input class="input" type="date" id="newEnd"></div>
+        <div class="field"><label>Minimum Nights</label><input class="input" type="number" id="newMin" min="1" max="14" value="2"></div>
+      </div>
+      <div style="display:flex;gap:.5rem;justify-content:flex-end">
+        <button class="btn btn-outline" onclick="toggleAddForm()">Cancel</button>
+        <button class="btn btn-primary" onclick="addSeason()">Create Season</button>
+      </div>
+    </div>
+
+    <!-- Seasons List -->
+    <div class="season-grid" id="seasonGrid"></div>
+  </div>
+
+  <!-- ROOMS PAGE (placeholder) -->
+  <div id="page-rooms" style="display:none">
+    <div class="main-header">
+      <div><h2 class="main-title">Rooms</h2><p class="main-subtitle">Manage room types and inventory.</p></div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Room Type</th><th>Capacity</th><th>Inventory</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Deluxe Suite</td><td>Up to 4 guests</td><td>3 rooms</td><td><span class="status status-active">Active</span></td></tr>
+            <tr><td>Standard Suite</td><td>Up to 2 guests</td><td>5 rooms</td><td><span class="status status-active">Active</span></td></tr>
+            <tr><td>Standard Double Room</td><td>Up to 2 guests</td><td>4 rooms</td><td><span class="status status-active">Active</span></td></tr>
+            <tr><td>Triple Room</td><td>Up to 3 guests</td><td>3 rooms</td><td><span class="status status-active">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS PAGE (placeholder) -->
+  <div id="page-bookings" style="display:none">
+    <div class="main-header">
+      <div><h2 class="main-title">Bookings</h2><p class="main-subtitle">View and manage reservations.</p></div>
+    </div>
+    <div class="card"><p style="color:var(--muted);font-size:.85rem;font-weight:300;padding:2rem;text-align:center;">Bookings will appear here once the reservation system is connected.</p></div>
+  </div>
+
+  <!-- POLICIES PAGE (placeholder) -->
+  <div id="page-policies" style="display:none">
+    <div class="main-header">
+      <div><h2 class="main-title">Policies</h2><p class="main-subtitle">Cancellation and no-show fee settings.</p></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">No-Show & Cancellation Policy</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+        <div class="field"><label>Free Cancellation Window</label><div style="display:flex;align-items:center;gap:.5rem"><input class="input input-sm" type="number" value="48" id="policyCancelHrs"><span style="font-size:.78rem;color:var(--muted)">hours before check-in</span></div></div>
+        <div class="field"><label>Late Cancellation Fee</label><div style="display:flex;align-items:center;gap:.5rem"><input class="input input-sm" type="number" value="1" id="policyLateFee"><span style="font-size:.78rem;color:var(--muted)">night(s) charged</span></div></div>
+        <div class="field"><label>No-Show Fee</label><div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:.78rem;color:var(--muted)">Full stay amount</span></div></div>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="toast('Policy saved')">Save Policy</button></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const ROOM_TYPES=[
+  {id:'deluxe-suite',name:'Deluxe Suite',cap:4},
+  {id:'standard-suite',name:'Standard Suite',cap:2},
+  {id:'standard-double',name:'Standard Double Room',cap:2},
+  {id:'triple-room',name:'Triple Room',cap:3}
+];
+
+let seasons=[
+  {
+    id:1,name:'Early Season',start:'2026-05-01',end:'2026-05-31',minNights:2,
+    pricing:{'deluxe-suite':120,'standard-suite':90,'standard-double':70,'triple-room':85}
+  },
+  {
+    id:2,name:'Pre-Summer',start:'2026-06-01',end:'2026-06-30',minNights:2,
+    pricing:{'deluxe-suite':140,'standard-suite':105,'standard-double':80,'triple-room':95}
+  },
+  {
+    id:3,name:'Peak Summer',start:'2026-07-01',end:'2026-08-31',minNights:3,
+    pricing:{'deluxe-suite':180,'standard-suite':135,'standard-double':100,'triple-room':120}
+  },
+  {
+    id:4,name:'Late Season',start:'2026-09-01',end:'2026-09-30',minNights:2,
+    pricing:{'deluxe-suite':130,'standard-suite':95,'standard-double':75,'triple-room':88}
+  }
+];
+
+let nextId=5;
+
+function getSeasonStatus(s){
+  const now=new Date();const start=new Date(s.start);const end=new Date(s.end);
+  if(now>=start&&now<=end)return'active';
+  if(now<start)return'upcoming';
+  return'past';
+}
+
+function fmtDate(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+
+function renderSeasons(){
+  const grid=document.getElementById('seasonGrid');
+  grid.innerHTML='';
+  seasons.sort((a,b)=>new Date(a.start)-new Date(b.start));
+
+  seasons.forEach(s=>{
+    const status=getSeasonStatus(s);
+    const statusLabel=status==='active'?'Active Now':status==='upcoming'?'Upcoming':'Past';
+    const statusCls=status==='active'?'status-active':status==='upcoming'?'status-upcoming':'status-past';
+
+    let pricingHTML='';
+    ROOM_TYPES.forEach(r=>{
+      const price=s.pricing[r.id]||0;
+      pricingHTML+=`
+        <div class="pricing-row">
+          <span class="pricing-room-name">${r.name} <span style="color:var(--dim);font-size:.7rem">(up to ${r.cap})</span></span>
+          <div class="pricing-input-wrap">
+            <span class="eur">€</span>
+            <input class="input input-price" type="number" value="${price}" min="0"
+              onchange="updatePrice(${s.id},'${r.id}',+this.value)">
+            <span class="eur">/ night</span>
+          </div>
+        </div>`;
+    });
+
+    const card=document.createElement('div');
+    card.className='season-card';
+    card.innerHTML=`
+      <div class="season-header">
+        <span class="season-name">${s.name}</span>
+        <span class="status ${statusCls}">${statusLabel}</span>
+      </div>
+      <div class="season-fields">
+        <div class="field">
+          <label>Start Date</label>
+          <input class="input" type="date" value="${s.start}" onchange="updateSeason(${s.id},'start',this.value)">
+        </div>
+        <div class="field">
+          <label>End Date</label>
+          <input class="input" type="date" value="${s.end}" onchange="updateSeason(${s.id},'end',this.value)">
+        </div>
+        <div class="field">
+          <label>Minimum Nights</label>
+          <input class="input" type="number" value="${s.minNights}" min="1" max="14"
+            onchange="updateSeason(${s.id},'minNights',+this.value)">
+        </div>
+        <div class="field">
+          <label>Duration</label>
+          <div style="padding:.65rem 0;font-size:.85rem;color:var(--muted)">${Math.round((new Date(s.end)-new Date(s.start))/864e5)+1} days</div>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-grid-title">Nightly Rates by Room Type</div>
+        ${pricingHTML}
+      </div>
+      <div class="season-actions">
+        <button class="btn btn-danger btn-sm" onclick="deleteSeason(${s.id})">Delete Season</button>
+        <button class="btn btn-primary btn-sm" onclick="saveSeason(${s.id})">Save Changes</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function updateSeason(id,field,value){
+  const s=seasons.find(x=>x.id===id);
+  if(s)s[field]=value;
+}
+
+function updatePrice(seasonId,roomId,value){
+  const s=seasons.find(x=>x.id===seasonId);
+  if(s)s.pricing[roomId]=value;
+}
+
+function saveSeason(id){
+  toast('Season saved successfully');
+  renderSeasons();
+}
+
+function deleteSeason(id){
+  if(!confirm('Delete this season? This cannot be undone.'))return;
+  seasons=seasons.filter(s=>s.id!==id);
+  toast('Season deleted');
+  renderSeasons();
+}
+
+function toggleAddForm(){
+  document.getElementById('addForm').classList.toggle('visible');
+}
+
+function addSeason(){
+  const name=document.getElementById('newName').value.trim();
+  const start=document.getElementById('newStart').value;
+  const end=document.getElementById('newEnd').value;
+  const min=+document.getElementById('newMin').value;
+
+  if(!name||!start||!end){toast('Please fill in all fields');return}
+  if(new Date(end)<=new Date(start)){toast('End date must be after start date');return}
+
+  const pricing={};
+  ROOM_TYPES.forEach(r=>pricing[r.id]=0);
+
+  seasons.push({id:nextId++,name,start,end,minNights:min,pricing});
+  toast('Season "'+name+'" created — set the pricing below');
+
+  document.getElementById('newName').value='';
+  document.getElementById('newStart').value='';
+  document.getElementById('newEnd').value='';
+  document.getElementById('newMin').value='2';
+  toggleAddForm();
+  renderSeasons();
+}
+
+function showPage(page){
+  document.querySelectorAll('[id^="page-"]').forEach(p=>p.style.display='none');
+  document.getElementById('page-'+page).style.display='block';
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+renderSeasons();
+</script>
+</body>
+</html>
