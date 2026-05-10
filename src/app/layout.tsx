@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'Tanushaj Beach Resort',
     images: [
       {
-        url: 'https://tanushajresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg',
+        url: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg',
         width: 2560,
         height: 1440,
       },

@@ -24,7 +24,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           position: 'absolute',
           inset: 0,
           background:
-            "url('https://tanushajresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg') center/cover no-repeat",
+            "url('https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg') center/cover no-repeat",
         }}
       />
       <div

@@ -11,7 +11,7 @@ INSERT INTO rooms (name, slug, description, short_desc, max_guests, total_invent
   'Our most spacious room, comfortably accommodating up to 4 guests with a private bathroom, balcony, and air conditioning.',
   'Spacious suite for up to 4 guests',
   4, 3,
-  '["https://tanushajresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg"]',
+  '["https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg"]',
   1
 ),
 (
@@ -20,7 +20,7 @@ INSERT INTO rooms (name, slug, description, short_desc, max_guests, total_invent
   'A comfortable suite for up to 2 guests with private bathroom, balcony, and air conditioning.',
   'Comfortable suite for up to 2 guests',
   2, 5,
-  '["https://tanushajresort.com/wp-content/uploads/2025/05/DB__5225-scaled.jpg"]',
+  '["https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5225-scaled.jpg"]',
   2
 ),
 (
@@ -29,7 +29,7 @@ INSERT INTO rooms (name, slug, description, short_desc, max_guests, total_invent
   'A well-appointed room for up to 2 guests with private bathroom, balcony, and air conditioning.',
   'Well-appointed room for up to 2 guests',
   2, 4,
-  '["https://tanushajresort.com/wp-content/uploads/2023/08/2V2A1557-scaled.jpg"]',
+  '["https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1557-scaled.jpg"]',
   3
 ),
 (
@@ -38,7 +38,7 @@ INSERT INTO rooms (name, slug, description, short_desc, max_guests, total_invent
   'Ideal for families or groups of 3, with private bathroom, balcony, and air conditioning.',
   'Ideal for families — up to 3 guests',
   3, 3,
-  '["https://tanushajresort.com/wp-content/uploads/2023/08/2V2A1615-scaled.jpg"]',
+  '["https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1615-scaled.jpg"]',
   4
 );
 

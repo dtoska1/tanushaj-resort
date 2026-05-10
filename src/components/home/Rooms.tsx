@@ -14,7 +14,7 @@ const rooms = [
     desc: 'Our most spacious room, comfortably accommodating up to 4 guests with a private bathroom, balcony, and air conditioning.',
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Room Service'],
     maxGuests: 4,
-    img: 'https://tanushajresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg',
+    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg',
     delay: '',
   },
   {
@@ -23,7 +23,7 @@ const rooms = [
     desc: 'A comfortable suite for up to 2 guests with private bathroom, balcony, and air conditioning.',
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Wardrobe'],
     maxGuests: 2,
-    img: 'https://tanushajresort.com/wp-content/uploads/2025/05/DB__5225-scaled.jpg',
+    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5225-scaled.jpg',
     delay: 'reveal-d1',
   },
   {
@@ -32,7 +32,7 @@ const rooms = [
     desc: 'A well-appointed room for up to 2 guests with private bathroom, balcony, and air conditioning.',
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Wardrobe'],
     maxGuests: 2,
-    img: 'https://tanushajresort.com/wp-content/uploads/2023/08/2V2A1557-scaled.jpg',
+    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1557-scaled.jpg',
     delay: 'reveal-d2',
   },
   {
@@ -41,7 +41,7 @@ const rooms = [
     desc: 'Ideal for families or groups of 3, with private bathroom, balcony, and air conditioning.',
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Room Service'],
     maxGuests: 3,
-    img: 'https://tanushajresort.com/wp-content/uploads/2023/08/2V2A1615-scaled.jpg',
+    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1615-scaled.jpg',
     delay: 'reveal-d3',
   },
 ];

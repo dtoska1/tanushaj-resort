@@ -45,7 +45,7 @@ export default async function ConfirmationPage({ searchParams }: PageProps) {
       {/* Logo */}
       <a href="/" style={{ marginBottom: 48 }}>
         <Image
-          src="https://tanushajresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
+          src="https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
           alt="Tanushaj Beach Resort"
           width={160}
           height={46}
