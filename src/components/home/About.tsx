@@ -50,7 +50,7 @@ export default function About() {
                 width: '80%',
                 height: '80%',
                 background:
-                  "url('https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5824-scaled-e1746535281619.jpg') center/cover",
+                  "url('https://tanushajresort.com/wp-content/uploads/2025/05/DB__5824-scaled-e1746535281619.jpg') center/cover",
               }}
             />
             <div
@@ -61,7 +61,7 @@ export default function About() {
                 width: '48%',
                 height: '48%',
                 background:
-                  "url('https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Final.png') center/cover",
+                  "url('https://tanushajresort.com/wp-content/uploads/2025/05/Final.png') center/cover",
                 border: '5px solid var(--bg-deep)',
               }}
             />

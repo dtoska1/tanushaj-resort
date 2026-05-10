@@ -45,7 +45,7 @@ export default async function ConfirmationPage({ searchParams }: PageProps) {
       {/* Logo */}
       <a href="/" style={{ marginBottom: 48 }}>
         <Image
-          src="https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
+          src="https://tanushajresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
           alt="Tanushaj Beach Resort"
           width={160}
           height={46}
@@ -190,7 +190,7 @@ export default async function ConfirmationPage({ searchParams }: PageProps) {
           +355 69 707 7775
         </a>
         <a
-          href="mailto:tanushaj2@tanushaj-beachresort.com"
+          href="mailto:reception@tanushajresort.com"
           style={{
             fontSize: '.78rem',
             color: 'var(--text-muted)',
@@ -198,7 +198,7 @@ export default async function ConfirmationPage({ searchParams }: PageProps) {
             transition: 'color .2s',
           }}
         >
-          tanushaj2@tanushaj-beachresort.com
+          reception@tanushajresort.com
         </a>
       </div>
 

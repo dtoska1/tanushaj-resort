@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'tanushaj-beachresort.com',
+        hostname: 'tanushajresort.com',
         pathname: '/wp-content/uploads/**',
       },
     ],

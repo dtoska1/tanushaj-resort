@@ -24,7 +24,7 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <Image
-            src="https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
+            src="https://tanushajresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
             alt="Tanushaj Beach Resort"
             width={160}
             height={48}
@@ -151,8 +151,8 @@ export default function Footer() {
               },
               { label: '+355 69 707 7775', href: 'tel:+355697077775' },
               {
-                label: 'tanushaj2@tanushaj-beachresort.com',
-                href: 'mailto:tanushaj2@tanushaj-beachresort.com',
+                label: 'reception@tanushajresort.com',
+                href: 'mailto:reception@tanushajresort.com',
               },
             ].map(item => (
               <li key={item.label} style={{ marginBottom: 10 }}>

@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Tanushaj Beach Resort',
     description: 'Sun, Sea & Serenity — your perfect escape on the Adriatic coast.',
-    url: 'https://tanushaj-beachresort.com',
+    url: 'https://tanushajresort.com',
     siteName: 'Tanushaj Beach Resort',
     images: [
       {
-        url: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg',
+        url: 'https://tanushajresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg',
         width: 2560,
         height: 1440,
       },

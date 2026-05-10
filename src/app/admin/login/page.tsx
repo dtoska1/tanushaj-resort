@@ -79,7 +79,7 @@ export default function AdminLogin() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
-                placeholder="staff@tanushaj-beachresort.com"
+                placeholder="staff@tanushajresort.com"
                 style={inputStyle}
                 onFocus={e => (e.target.style.borderColor = 'var(--sand)')}
                 onBlur={e => (e.target.style.borderColor = 'var(--border)')}

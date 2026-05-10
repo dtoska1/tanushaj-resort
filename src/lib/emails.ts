@@ -10,7 +10,7 @@ export async function sendEmail({ to, subject, html }: SendEmailParams) {
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     const { data, error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'Tanushaj Beach Resort <reservations@tanushaj-beachresort.com>',
+      from: process.env.EMAIL_FROM || 'Tanushaj Beach Resort <reservations@tanushajresort.com>',
       to,
       subject,
       html,
@@ -44,7 +44,7 @@ export async function sendReceptionAlert(booking: any, guest: any, rooms: any[])
   const html = buildReceptionAlertHtml(booking, guest, roomList);
 
   return sendEmail({
-    to: process.env.ADMIN_EMAIL || 'tanushaj2@tanushaj-beachresort.com',
+    to: process.env.ADMIN_EMAIL || 'reception@tanushajresort.com',
     subject: `🔔 New Reservation — ${guest.first_name} ${guest.last_name} — ${roomList} — ${formatDate(booking.check_in)}–${formatDate(booking.check_out)}`,
     html,
   });
@@ -98,7 +98,7 @@ const HEADER = `
 const FOOTER = `
   <div style="border-top:1px solid rgba(196,169,125,0.15);padding-top:20px;margin-top:28px;">
     <p style="font-size:12px;color:#5a5347;margin:0;">Tanushaj Beach Resort</p>
-    <p style="font-size:12px;color:#5a5347;margin:4px 0;">tanushaj2@tanushaj-beachresort.com · +355 69 707 7775</p>
+    <p style="font-size:12px;color:#5a5347;margin:4px 0;">reception@tanushajresort.com · +355 69 707 7775</p>
     <p style="font-size:12px;color:#5a5347;margin:4px 0;">Kune KM 1 · Shëngjin · Albania 4503</p>
   </div>
 </div>`;
@@ -132,7 +132,7 @@ function buildGuestConfirmationHtml(booking: any, guest: any, roomList: string) 
     </p>
   </div>
 
-  <p style="font-size:13px;color:#8a8070;line-height:1.7;">To cancel or modify, contact us:<br>📞 +355 69 707 7775<br>✉ tanushaj2@tanushaj-beachresort.com</p>
+  <p style="font-size:13px;color:#8a8070;line-height:1.7;">To cancel or modify, contact us:<br>📞 +355 69 707 7775<br>✉ reception@tanushajresort.com</p>
   ${FOOTER}`;
 }
 
@@ -227,6 +227,6 @@ function buildRejectedHtml(booking: any, guest: any, roomList: string) {
     </table>
   </div>
 
-  <p style="font-size:14px;color:#8a8070;line-height:1.7;">We'd love to help you find alternative dates. Please contact us:<br>📞 +355 69 707 7775<br>✉ tanushaj2@tanushaj-beachresort.com</p>
+  <p style="font-size:14px;color:#8a8070;line-height:1.7;">We'd love to help you find alternative dates. Please contact us:<br>📞 +355 69 707 7775<br>✉ reception@tanushajresort.com</p>
   ${FOOTER}`;
 }

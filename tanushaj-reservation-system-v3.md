@@ -25,7 +25,7 @@
 ┌──────────────────────────────────────────────────────────────┐
 │                       GUEST JOURNEY                          │
 │                                                              │
-│  1. Guest visits tanushaj-beachresort.com                    │
+│  1. Guest visits tanushajresort.com                    │
 │  2. Clicks "Reserve Your Stay"                               │
 │  3. Picks dates on calendar                                  │
 │     ── Enforces min nights (2 or 3 depending on month)       │
@@ -236,7 +236,7 @@ CANCELLATION & NO-SHOW POLICY
 
   To cancel or modify, contact us:
   📞 +355 69 707 7775
-  ✉  tanushaj2@tanushaj-beachresort.com
+  ✉  reception@tanushajresort.com
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -269,7 +269,7 @@ Subject: 🔔 New Reservation — Andi Kola — Deluxe Suite — 13-16 July
 ━━━ ACTION ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   → Log in to approve or reject:
-    https://admin.tanushaj-beachresort.com
+    https://tanushajresort.com/admin
 ```
 
 ### Email 3: Booking Approved (reception confirms)
@@ -341,7 +341,7 @@ This may be due to full occupancy for those dates.
 We'd love to help you find alternative dates.
 Please contact us:
   📞 +355 69 707 7775
-  ✉  tanushaj2@tanushaj-beachresort.com
+  ✉  reception@tanushajresort.com
 
 Tanushaj Beach Resort
 ```

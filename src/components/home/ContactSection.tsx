@@ -44,8 +44,8 @@ export default function ContactSection() {
         </svg>
       ),
       label: 'Email',
-      value: 'tanushaj2@tanushaj-beachresort.com',
-      href: 'mailto:tanushaj2@tanushaj-beachresort.com',
+      value: 'reception@tanushajresort.com',
+      href: 'mailto:reception@tanushajresort.com',
     },
   ];
 
