@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/server';
 
 // GET — list blocked dates, optionally filtered by room_id
 export async function GET(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const { searchParams } = new URL(request.url);
   const roomId = searchParams.get('room_id');
 
@@ -22,7 +22,7 @@ export async function GET(request: Request) {
 
 // POST — block one or more dates for a room
 export async function POST(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const body = await request.json();
   const { room_id, dates, reason } = body;
 
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
 // DELETE — unblock a specific blocked_date entry
 export async function DELETE(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
 

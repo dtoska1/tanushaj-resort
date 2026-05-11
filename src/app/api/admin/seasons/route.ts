@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/server';
 
 // GET — list all seasons with pricing for each room
 export async function GET() {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   const [seasonsResult, pricingResult, roomsResult] = await Promise.all([
     supabase.from('seasonal_rules').select('*').order('start_date'),
@@ -34,7 +34,7 @@ export async function GET() {
 
 // POST — create a new season with optional pricing
 export async function POST(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const body = await request.json();
   const { season_name, start_date, end_date, min_nights, pricing } = body;
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
 
 // PATCH — update a season's fields and/or pricing
 export async function PATCH(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const body = await request.json();
   const { season_id, season_name, start_date, end_date, min_nights, pricing } = body;
 
@@ -113,7 +113,7 @@ export async function PATCH(request: Request) {
 
 // DELETE — remove a season and its pricing
 export async function DELETE(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const { searchParams } = new URL(request.url);
   const season_id = searchParams.get('season_id');
 

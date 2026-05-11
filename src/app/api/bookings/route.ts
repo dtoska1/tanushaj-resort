@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/server';
 import { calculatePrice } from '@/lib/availability';
 import { validateMinNights } from '@/lib/min-nights';
 import { sendGuestConfirmation, sendReceptionAlert } from '@/lib/emails';
@@ -24,7 +24,7 @@ const BookingSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
 
   // 1. Parse and validate request
   let body;

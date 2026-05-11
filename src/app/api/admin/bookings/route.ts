@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/server';
 import { sendBookingApproved, sendBookingRejected } from '@/lib/emails';
 
 // GET /api/admin/bookings — list all bookings with filters
 export async function GET(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status');
   const from = searchParams.get('from');
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
 
 // PATCH /api/admin/bookings — update booking status
 export async function PATCH(request: Request) {
-  const supabase = await createServerClient();
+  const supabase = createAdminClient();
   const body = await request.json();
   const { booking_id, action, staff_notes } = body;
 

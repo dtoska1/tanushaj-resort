@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { checkAvailability } from '@/lib/availability';
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/server';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
 
   // If no specific rooms, check all active rooms
   if (roomIds.length === 0 || (roomIds.length === 1 && roomIds[0] === '')) {
-    const supabase = await createServerClient();
+    const supabase = createAdminClient();
     const { data: rooms } = await supabase
       .from('rooms')
       .select('id')
