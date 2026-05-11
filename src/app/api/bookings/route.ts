@@ -61,7 +61,26 @@ export async function POST(request: Request) {
     }, { status: 400 });
   }
 
-  // 5. Calculate total price
+  // 5. Validate per-room capacity against DB max_guests
+  for (const r of body.rooms) {
+    const { data: roomData } = await supabase
+      .from('rooms')
+      .select('name, max_guests')
+      .eq('id', r.room_id)
+      .single();
+
+    if (!roomData) {
+      return NextResponse.json({ error: `Room not found.` }, { status: 400 });
+    }
+
+    if (r.guests_in_room > roomData.max_guests) {
+      return NextResponse.json({
+        error: `${roomData.name} holds up to ${roomData.max_guests} guests; you requested ${r.guests_in_room}.`,
+      }, { status: 400 });
+    }
+  }
+
+  // 6. Calculate total price
   let estimatedTotal = 0;
   const roomsWithPricing = [];
   for (const room of body.rooms) {
@@ -72,7 +91,7 @@ export async function POST(request: Request) {
 
   const totalNights = minNightsCheck.actualNights;
 
-  // 7. Create or find guest
+  // 8. Create or find guest
   let guestId: string;
   const { data: existingGuest } = await supabase
     .from('guests')
