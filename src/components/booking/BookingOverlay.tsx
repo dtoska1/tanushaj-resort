@@ -347,7 +347,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                   ? rooms.find(r => r.id === selectedRoomId)?.images?.[0] ??
                     'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg'
                   : 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg')
-              : '/images/orchid-sea.jpg'
+              : 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/orchid-sea.jpg'
             }')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
