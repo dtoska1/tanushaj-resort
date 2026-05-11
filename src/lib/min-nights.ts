@@ -1,4 +1,4 @@
-import { createServerClient } from './supabase';
+import { createServerClient } from './supabase/server';
 
 /**
  * Get the minimum nights required for a given check-in date.

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase/server';
 import { sendBookingApproved, sendBookingRejected } from '@/lib/emails';
 
 // GET /api/admin/bookings — list all bookings with filters

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase/server';
 
 // GET — list blocked dates, optionally filtered by room_id
 export async function GET(request: Request) {
