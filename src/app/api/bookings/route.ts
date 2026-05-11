@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase';
-import { checkAvailability, calculatePrice } from '@/lib/availability';
+import { calculatePrice } from '@/lib/availability';
 import { validateMinNights } from '@/lib/min-nights';
 import { sendGuestConfirmation, sendReceptionAlert } from '@/lib/emails';
 import { z } from 'zod';
@@ -61,17 +61,7 @@ export async function POST(request: Request) {
     }, { status: 400 });
   }
 
-  // 5. Check availability for each room
-  for (const room of body.rooms) {
-    const avail = await checkAvailability(room.room_id, body.check_in, body.check_out);
-    if (!avail.available) {
-      return NextResponse.json({
-        error: `Room is no longer available for the selected dates.`,
-      }, { status: 409 });
-    }
-  }
-
-  // 6. Calculate total price
+  // 5. Calculate total price
   let estimatedTotal = 0;
   const roomsWithPricing = [];
   for (const room of body.rooms) {

@@ -187,8 +187,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
   // ── Step 2 helpers ────────────────────────────────────────────────────────
   function getBestRoom(guests: number): Room | undefined {
     const byCapAsc = [...rooms].sort((a, b) => a.max_guests - b.max_guests);
-    return byCapAsc.find(r => r.max_guests >= guests && availability[r.id]?.available !== false) ??
-           byCapAsc.find(r => r.max_guests >= guests);
+    return byCapAsc.find(r => r.max_guests >= guests);
   }
 
   function suggestMulti(total: number): RoomEntry[] {
@@ -625,7 +624,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
 
                   <div style={{ display: 'grid', gap: '1rem' }}>
                     {rooms.map(room => {
-                      const unavail = room.max_guests < totalGuests || availability[room.id]?.available === false;
+                      const unavail = room.max_guests < totalGuests;
                       const selected = room.id === selectedRoomId;
                       const best = getBestRoom(totalGuests);
                       const isRec = best?.id === room.id;
@@ -826,6 +825,17 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                 Free cancellation up to 48 hours before check-in. Cancellations within 48 hours: 1-night fee applies. No-show without notice: full stay fee applies.
                 <br />To cancel: <a href="tel:+355697077775" style={{ color: 'var(--sand)' }}>+355 69 707 7775</a>
               </div>
+
+              <p style={{
+                fontSize: '.7rem',
+                color: 'var(--text-muted)',
+                textAlign: 'center',
+                marginTop: '1rem',
+                fontStyle: 'italic',
+                lineHeight: 1.6,
+              }}>
+                Your reservation is subject to confirmation — our reception will respond within 24 hours.
+              </p>
 
               {error && (
                 <p style={{ marginTop: '1rem', fontSize: '.8rem', color: '#e05a5a' }}>{error}</p>
@@ -1078,7 +1088,7 @@ function MultiRoomBuilder({
                   className="bk-input bk-select"
                 >
                   {rooms.map(r => (
-                    <option key={r.id} value={r.id} disabled={availability[r.id]?.available === false}>
+                    <option key={r.id} value={r.id}>
                       {r.name} (up to {r.max_guests})
                     </option>
                   ))}
