@@ -24,7 +24,7 @@ const BookingSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   // 1. Parse and validate request
   let body;

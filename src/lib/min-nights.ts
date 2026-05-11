@@ -6,7 +6,7 @@ import { createServerClient } from './supabase';
  * Falls back to 2 nights if no rule matches.
  */
 export async function getMinNights(checkInDate: string): Promise<number> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   const { data: rules } = await supabase
     .from('seasonal_rules')

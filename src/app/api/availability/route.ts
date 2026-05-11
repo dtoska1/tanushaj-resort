@@ -14,7 +14,7 @@ export async function GET(request: Request) {
 
   // If no specific rooms, check all active rooms
   if (roomIds.length === 0 || (roomIds.length === 1 && roomIds[0] === '')) {
-    const supabase = createServerClient();
+    const supabase = await createServerClient();
     const { data: rooms } = await supabase
       .from('rooms')
       .select('id')

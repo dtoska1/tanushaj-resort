@@ -4,7 +4,7 @@ import { sendBookingApproved, sendBookingRejected } from '@/lib/emails';
 
 // GET /api/admin/bookings — list all bookings with filters
 export async function GET(request: Request) {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status');
   const from = searchParams.get('from');
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
 
 // PATCH /api/admin/bookings — update booking status
 export async function PATCH(request: Request) {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   const body = await request.json();
   const { booking_id, action, staff_notes } = body;
 

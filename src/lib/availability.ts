@@ -10,7 +10,7 @@ export async function checkAvailability(
   checkIn: string,
   checkOut: string
 ): Promise<AvailabilityResponse> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
 
   // 1. Get room inventory
   const { data: room } = await supabase
@@ -86,7 +86,7 @@ export async function calculatePrice(
   checkIn: string,
   checkOut: string
 ): Promise<{ pricePerNight: number; totalPrice: number; nights: number }> {
-  const supabase = createServerClient();
+  const supabase = await createServerClient();
   const nights = Math.round(
     (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / 86400000
   );
