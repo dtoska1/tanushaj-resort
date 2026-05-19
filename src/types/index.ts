@@ -27,17 +27,7 @@ export interface SeasonalRule {
   start_date: string;
   end_date: string;
   min_nights: number;
-}
-
-export interface SeasonalPricing {
-  id: string;
-  season_id: string;
-  room_id: string;
-  price_per_night: number;
-}
-
-export interface SeasonWithPricing extends SeasonalRule {
-  pricing: Record<string, number>; // room_id -> price
+  price_per_person: number;
 }
 
 export interface Guest {
@@ -79,7 +69,7 @@ export interface BookingRoom {
   booking_id: string;
   room_id: string;
   guests_in_room: number;
-  price_per_night: number;
+  price_per_night: number; // legacy column — stores 0 under per-person model
   // Joined
   room?: Room;
 }
@@ -109,7 +99,6 @@ export interface AvailabilityResponse {
   room_id: string;
   available: boolean;
   remaining: number;
-  price_per_night: number;
-  total_price: number;
+  price_per_person_per_night: number;
   min_nights: number;
 }

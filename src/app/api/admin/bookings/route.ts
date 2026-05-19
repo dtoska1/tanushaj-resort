@@ -111,20 +111,14 @@ export async function PATCH(request: Request) {
 
   // Send emails for relevant actions
   if (action === 'approve') {
-    console.log('[approve] Sending approval email');
-    console.log('[approve] RESEND_API_KEY exists:', !!process.env.RESEND_API_KEY);
-    console.log('[approve] Guest email:', booking.guest?.email);
     try {
-      const emailResult = await sendBookingApproved(booking, booking.guest, booking.rooms);
-      console.log('[approve] sendBookingApproved result:', JSON.stringify(emailResult));
+      await sendBookingApproved(booking, booking.guest, booking.rooms);
     } catch (emailErr) {
       console.error('[approve] sendBookingApproved threw:', emailErr);
     }
   } else if (action === 'reject') {
-    console.log('[reject] Sending rejection email to:', booking.guest?.email);
     try {
-      const emailResult = await sendBookingRejected(booking, booking.guest, booking.rooms);
-      console.log('[reject] sendBookingRejected result:', JSON.stringify(emailResult));
+      await sendBookingRejected(booking, booking.guest, booking.rooms);
     } catch (emailErr) {
       console.error('[reject] sendBookingRejected threw:', emailErr);
     }

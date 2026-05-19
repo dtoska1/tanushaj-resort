@@ -12,7 +12,7 @@ import CTAStrip from './home/CTAStrip';
 import ContactSection from './home/ContactSection';
 import BookingOverlay from './booking/BookingOverlay';
 
-export default function HomeContent() {
+export default function HomeContent({ minPricePerPerson }: { minPricePerPerson?: number }) {
   const [bookingOpen, setBookingOpen] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ export default function HomeContent() {
         <Hero onBookNow={() => setBookingOpen(true)} />
         <About />
         <Amenities />
-        <Rooms onBookNow={() => setBookingOpen(true)} />
+        <Rooms onBookNow={() => setBookingOpen(true)} minPricePerPerson={minPricePerPerson} />
         <Offers />
         <CTAStrip onBookNow={() => setBookingOpen(true)} />
         <ContactSection />

@@ -63,6 +63,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [multiRooms, setMultiRooms] = useState<RoomEntry[]>([]);
   const [availability, setAvailability] = useState<Record<string, AvailabilityResponse>>({});
+  const [quote, setQuote] = useState<{ total: number; breakdown: Array<{ date: string; price_per_person: number }> } | null>(null);
 
   // Step 3 — guest form
   const [firstName, setFirstName] = useState('');
@@ -103,6 +104,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
       setTotalGuests(2);
       setSelectedRoomId(null);
       setMultiRooms([]);
+      setQuote(null);
       setError(null);
       setSubmitting(false);
       const now = new Date();
@@ -111,21 +113,23 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
     }
   }, [isOpen]);
 
-  // ── Fetch availability when dates are set ─────────────────────────────────
+  // ── Fetch availability + server quote when dates/guests change ───────────
   useEffect(() => {
     if (!checkIn || !checkOut || rooms.length === 0) return;
     const ids = rooms.map(r => r.id).join(',');
-    fetch(`/api/availability?rooms=${ids}&check_in=${checkIn}&check_out=${checkOut}`)
+    fetch(`/api/availability?rooms=${ids}&check_in=${checkIn}&check_out=${checkOut}&total_guests=${totalGuests}`)
       .then(r => r.json())
       .then(data => {
+        const roomList: AvailabilityResponse[] = Array.isArray(data) ? data : (data.rooms ?? []);
         const map: Record<string, AvailabilityResponse> = {};
-        (Array.isArray(data) ? data : []).forEach((a: AvailabilityResponse) => {
-          map[a.room_id] = a;
-        });
+        roomList.forEach((a: AvailabilityResponse) => { map[a.room_id] = a; });
         setAvailability(map);
+        if (data.total_price != null && data.breakdown != null) {
+          setQuote({ total: data.total_price, breakdown: data.breakdown });
+        }
       })
       .catch(() => {});
-  }, [checkIn, checkOut, rooms]);
+  }, [checkIn, checkOut, rooms, totalGuests]);
 
   // ── Calendar helpers ──────────────────────────────────────────────────────
   const today = new Date().toISOString().split('T')[0];
@@ -185,9 +189,12 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
   }
 
   // ── Step 2 helpers ────────────────────────────────────────────────────────
-  function getBestRoom(guests: number): Room | undefined {
-    const byCapAsc = [...rooms].sort((a, b) => a.max_guests - b.max_guests);
-    return byCapAsc.find(r => r.max_guests >= guests);
+  function getAutoAssignedRoom(guests: number): Room | null {
+    if (guests === 2) return rooms.find(r => r.slug === 'standard-double') ?? null;
+    if (guests === 3) return rooms.find(r => r.slug === 'triple-room') ?? null;
+    if (guests === 4) return rooms.find(r => r.slug === 'deluxe-suite') ?? null;
+    if (guests === 5) return rooms.find(r => r.slug === 'premium-suite') ?? null;
+    return null;
   }
 
   function suggestMulti(total: number): RoomEntry[] {
@@ -205,9 +212,9 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
 
   useEffect(() => {
     if (step === 2) {
-      if (totalGuests <= 4) {
-        const best = getBestRoom(totalGuests);
-        if (best && !selectedRoomId) setSelectedRoomId(best.id);
+      if (totalGuests <= 5) {
+        const assigned = getAutoAssignedRoom(totalGuests);
+        if (assigned) setSelectedRoomId(assigned.id);
       } else {
         if (multiRooms.length === 0) {
           setMultiRooms(suggestMulti(totalGuests));
@@ -215,7 +222,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, totalGuests, rooms, availability]);
+  }, [step, totalGuests, rooms]);
 
   // ── Validation & navigation ───────────────────────────────────────────────
   function triggerShake() {
@@ -229,7 +236,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
       if (!checkIn || !checkOut) { triggerShake(); return; }
     }
     if (step === 2) {
-      if (totalGuests <= 4) {
+      if (totalGuests <= 5) {
         if (!selectedRoomId) { triggerShake(); return; }
       } else {
         const allocated = multiRooms.reduce((s, r) => s + r.guestsInRoom, 0);
@@ -255,7 +262,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
     setError(null);
 
     const roomsPayload =
-      totalGuests <= 4
+      totalGuests <= 5
         ? [{ room_id: selectedRoomId!, guests_in_room: totalGuests }]
         : multiRooms.map(r => ({ room_id: r.roomId, guests_in_room: r.guestsInRoom }));
 
@@ -281,7 +288,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
 
       // Collect room names for confirmation page
       const roomNames =
-        totalGuests <= 4
+        totalGuests <= 5
           ? rooms.find(r => r.id === selectedRoomId)?.name ?? ''
           : multiRooms.map(r => rooms.find(x => x.id === r.roomId)?.name ?? '').join(', ');
 
@@ -584,7 +591,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', background: 'var(--bg-warm)', border: '1px solid var(--border)', padding: '.6rem 1rem', width: 'fit-content' }}>
                   <button
-                    onClick={() => { setTotalGuests(g => Math.max(1, g - 1)); setSelectedRoomId(null); setMultiRooms([]); }}
+                    onClick={() => { setTotalGuests(g => Math.max(2, g - 1)); setSelectedRoomId(null); setMultiRooms([]); }}
                     className="guest-btn"
                   >−</button>
                   <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1.4rem', minWidth: '2rem', textAlign: 'center', color: 'var(--cream)' }}>
@@ -600,107 +607,54 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                 </div>
               </div>
 
-              {/* Single room mode (≤4 guests) */}
-              {totalGuests <= 4 && (
-                <>
-                  {/* Recommendation banner */}
-                  {(() => {
-                    const best = getBestRoom(totalGuests);
-                    return best ? (
-                      <div style={{
-                        background: 'rgba(196,169,125,.08)',
-                        border: '1px solid var(--border-active)',
-                        padding: '1rem 1.2rem',
-                        marginBottom: '1.5rem',
-                        fontSize: '.82rem',
-                        color: 'var(--sand-light)',
-                        lineHeight: 1.6,
-                      }}>
-                        <span style={{ display: 'inline-block', fontSize: '.55rem', letterSpacing: '.15em', textTransform: 'uppercase', background: 'var(--sand)', color: 'var(--bg-deep)', padding: '2px 8px', marginRight: '.5rem', fontWeight: 500 }}>Recommended</span>
-                        For <strong style={{ color: 'var(--sand)' }}>{totalGuests} guest{totalGuests > 1 ? 's' : ''}</strong>, we suggest the <strong style={{ color: 'var(--sand)' }}>{best.name}</strong>.
-                      </div>
-                    ) : null;
-                  })()}
-
-                  <div style={{ display: 'grid', gap: '1rem' }}>
-                    {rooms.map(room => {
-                      const unavail = room.max_guests < totalGuests;
-                      const selected = room.id === selectedRoomId;
-                      const best = getBestRoom(totalGuests);
-                      const isRec = best?.id === room.id;
-                      return (
-                        <div
-                          key={room.id}
-                          onClick={() => !unavail && setSelectedRoomId(room.id)}
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: '120px 1fr',
-                            gap: '1.2rem',
-                            alignItems: 'center',
-                            padding: '1rem',
-                            border: `1px solid ${selected ? 'var(--sand)' : 'var(--border)'}`,
-                            background: selected ? 'rgba(196,169,125,.04)' : 'var(--bg-warm)',
-                            cursor: unavail ? 'not-allowed' : 'pointer',
-                            opacity: unavail ? 0.25 : 1,
-                            transition: 'all .4s var(--ease)',
-                            position: 'relative',
-                          }}
-                        >
-                          <div style={{ width: '100%', height: 90, overflow: 'hidden' }}>
-                            <Image
-                              src={room.images?.[0] ?? ''}
-                              alt={room.name}
-                              width={120}
-                              height={90}
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            />
-                          </div>
-                          <div style={{ paddingRight: selected ? '2rem' : 0, transition: 'padding-right .2s' }}>
-                            {isRec && (
-                              <span style={{ display: 'inline-block', fontSize: '.5rem', letterSpacing: '.18em', textTransform: 'uppercase', background: 'var(--sand)', color: 'var(--bg-deep)', padding: '2px 8px', marginBottom: '.3rem', fontWeight: 500 }}>
-                                Best Match
-                              </span>
-                            )}
-                            <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.05rem', fontWeight: 400, color: 'var(--cream)', marginBottom: '.25rem' }}>{room.name}</h3>
-                            <p style={{ fontSize: '.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{room.short_desc}</p>
-                            <p style={{ fontSize: '.6rem', color: 'var(--text-dim)', letterSpacing: '.1em', textTransform: 'uppercase', marginTop: '.3rem' }}>
-                              Up to {room.max_guests} guests
-                            </p>
-                            {(availability[room.id]?.price_per_night ?? 0) > 0 && (
-                              <p style={{ marginTop: '.5rem' }}>
-                                <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1rem', fontWeight: 400, color: 'var(--sand)' }}>
-                                  €{availability[room.id].price_per_night}
-                                </span>
-                                <span style={{ fontSize: '.58rem', color: 'var(--text-dim)', letterSpacing: '.08em', marginLeft: '.3rem' }}>/ night</span>
-                              </p>
-                            )}
-                          </div>
-                          {selected && (
-                            <div style={{
-                              position: 'absolute',
-                              top: '.8rem',
-                              right: '.8rem',
-                              width: 24,
-                              height: 24,
-                              background: 'var(--sand)',
-                              color: 'var(--bg-deep)',
-                              borderRadius: '50%',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              fontSize: '.7rem',
-                              fontWeight: 600,
-                            }}>✓</div>
-                          )}
-                        </div>
-                      );
-                    })}
+              {/* Single room mode (≤5 guests) — auto-assigned */}
+              {totalGuests <= 5 && (() => {
+                const assigned = getAutoAssignedRoom(totalGuests);
+                if (!assigned) return null;
+                const avail = availability[assigned.id];
+                return (
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: '120px 1fr',
+                    gap: '1.2rem',
+                    alignItems: 'center',
+                    padding: '1rem',
+                    border: '1px solid var(--sand)',
+                    background: 'rgba(196,169,125,.04)',
+                  }}>
+                    <div style={{ width: '100%', height: 90, overflow: 'hidden' }}>
+                      <Image
+                        src={assigned.images?.[0] ?? ''}
+                        alt={assigned.name}
+                        width={120}
+                        height={90}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    </div>
+                    <div>
+                      <span style={{ display: 'inline-block', fontSize: '.5rem', letterSpacing: '.18em', textTransform: 'uppercase', background: 'var(--sand)', color: 'var(--bg-deep)', padding: '2px 8px', marginBottom: '.3rem', fontWeight: 500 }}>
+                        Auto-assigned
+                      </span>
+                      <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.05rem', fontWeight: 400, color: 'var(--cream)', marginBottom: '.25rem' }}>{assigned.name}</h3>
+                      <p style={{ fontSize: '.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{assigned.short_desc}</p>
+                      <p style={{ fontSize: '.6rem', color: 'var(--text-dim)', letterSpacing: '.1em', textTransform: 'uppercase', marginTop: '.3rem' }}>
+                        Up to {assigned.max_guests} guests
+                      </p>
+                      {(avail?.price_per_person_per_night ?? 0) > 0 && (
+                        <p style={{ marginTop: '.5rem' }}>
+                          <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1rem', fontWeight: 400, color: 'var(--sand)' }}>
+                            €{avail.price_per_person_per_night}
+                          </span>
+                          <span style={{ fontSize: '.58rem', color: 'var(--text-dim)', letterSpacing: '.08em', marginLeft: '.3rem' }}>/ person · night</span>
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </>
-              )}
+                );
+              })()}
 
-              {/* Multi-room mode (>4 guests) */}
-              {totalGuests > 4 && (
+              {/* Multi-room mode (6+ guests) */}
+              {totalGuests > 5 && (
                 <MultiRoomBuilder
                   rooms={rooms}
                   multiRooms={multiRooms}
@@ -783,7 +737,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                   { label: 'Guests', value: String(totalGuests) },
                   {
                     label: 'Room',
-                    value: totalGuests <= 4
+                    value: totalGuests <= 5
                       ? rooms.find(r => r.id === selectedRoomId)?.name ?? '—'
                       : multiRooms.map(r => rooms.find(x => x.id === r.roomId)?.name ?? '—').join(' + '),
                   },
@@ -793,26 +747,26 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                     <span style={{ color: 'var(--cream)' }}>{row.value}</span>
                   </div>
                 ))}
-                {/* Estimated total */}
-                {nights > 0 && (() => {
-                  const roomTotal = totalGuests <= 4
-                    ? (availability[selectedRoomId ?? '']?.price_per_night ?? 0) * nights
-                    : multiRooms.reduce((sum, entry) => {
-                        return sum + (availability[entry.roomId]?.price_per_night ?? 0) * nights;
-                      }, 0);
-                  return roomTotal > 0 ? (
+                {/* Estimated total — server-computed to handle seasonal boundaries */}
+                {quote && quote.total > 0 && (() => {
+                  const prices = [...new Set(quote.breakdown.map(b => b.price_per_person))].sort((a, b) => a - b);
+                  const isUniform = prices.length === 1;
+                  const subtitle = isUniform
+                    ? `€${prices[0]}/person · per night · ${totalGuests} guest${totalGuests !== 1 ? 's' : ''} · ${nights} night${nights !== 1 ? 's' : ''}`
+                    : `€${prices[0]}–${prices[prices.length - 1]}/person · per night · ${totalGuests} guest${totalGuests !== 1 ? 's' : ''} · ${nights} night${nights !== 1 ? 's' : ''} (seasonal rate changes during stay)`;
+                  return (
                     <div style={{ marginTop: '1rem', paddingTop: '.8rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                         <span style={{ fontSize: '.6rem', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--text-dim)' }}>Estimated Total</span>
                         <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1.5rem', fontWeight: 400, color: 'var(--sand)' }}>
-                          €{roomTotal.toLocaleString('en-EU')}
+                          €{quote.total.toLocaleString('en-EU')}
                         </span>
                       </div>
                       <p style={{ fontSize: '.65rem', color: 'var(--text-dim)', textAlign: 'right', marginTop: '.2rem' }}>
-                        Payable at the hotel
+                        {subtitle}
                       </p>
                     </div>
-                  ) : null;
+                  );
                 })()}
                 <p style={{ fontSize: '.72rem', color: 'var(--text-muted)', marginTop: '1rem', lineHeight: 1.7 }}>
                   Our team will confirm your reservation shortly.

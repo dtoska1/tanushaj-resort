@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 interface RoomsProps {
   onBookNow: () => void;
+  minPricePerPerson?: number;
 }
 
 const rooms = [
@@ -46,7 +47,7 @@ const rooms = [
   },
 ];
 
-export default function Rooms({ onBookNow }: RoomsProps) {
+export default function Rooms({ onBookNow, minPricePerPerson }: RoomsProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,6 +74,11 @@ export default function Rooms({ onBookNow }: RoomsProps) {
             <br />
             <em>&amp; Suites</em>
           </h2>
+          {minPricePerPerson != null && minPricePerPerson > 0 && (
+            <p style={{ fontSize: '.8rem', color: 'var(--text-muted)', marginTop: '.75rem', fontWeight: 300 }}>
+              from <strong style={{ color: 'var(--sand)' }}>€{minPricePerPerson}</strong> per person · per night
+            </p>
+          )}
         </div>
 
         <div

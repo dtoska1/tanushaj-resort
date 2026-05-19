@@ -2,8 +2,44 @@ import { createAdminClient } from './supabase/server';
 import type { AvailabilityResponse } from '@/types';
 
 /**
- * Check availability for a specific room type over a date range.
- * Returns whether the room is available and remaining inventory.
+ * Calculate total price and average per-person nightly rate for a stay.
+ * Iterates night-by-night to handle bookings that span multiple seasons.
+ */
+export async function calculateBookingPrice(
+  checkIn: string,
+  checkOut: string,
+  totalGuests: number
+): Promise<{ total: number; pricePerPerson: number; breakdown: Array<{ date: string; price_per_person: number }> }> {
+  const supabase = createAdminClient();
+  const { data: rules } = await supabase
+    .from('seasonal_rules')
+    .select('start_date, end_date, price_per_person');
+
+  let totalPP = 0;
+  const breakdown: Array<{ date: string; price_per_person: number }> = [];
+  const current = new Date(checkIn);
+  const end = new Date(checkOut);
+
+  while (current < end) {
+    const dateStr = current.toISOString().slice(0, 10);
+    const rule = (rules || []).find(r => dateStr >= r.start_date && dateStr <= r.end_date);
+    const ppp = rule?.price_per_person ?? 0;
+    totalPP += ppp;
+    breakdown.push({ date: dateStr, price_per_person: ppp });
+    current.setDate(current.getDate() + 1);
+  }
+
+  const nightCount = breakdown.length;
+  const avgPP = nightCount > 0 ? totalPP / nightCount : 0;
+  return {
+    total: Math.round(totalPP * totalGuests * 100) / 100,
+    pricePerPerson: Math.round(avgPP * 100) / 100,
+    breakdown,
+  };
+}
+
+/**
+ * Check room availability and get per-person pricing for the check-in season.
  */
 export async function checkAvailability(
   roomId: string,
@@ -20,24 +56,20 @@ export async function checkAvailability(
     .single();
 
   if (!room) {
-    return { room_id: roomId, available: false, remaining: 0, price_per_night: 0, total_price: 0, min_nights: 2 };
+    return { room_id: roomId, available: false, remaining: 0, price_per_person_per_night: 0, min_nights: 2 };
   }
 
-  // 2. Count overlapping confirmed/pending bookings for this room type
+  // 2. Count overlapping confirmed/pending bookings for this room
   const { data: overlapping } = await supabase
     .from('booking_rooms')
-    .select(`
-      booking_id,
-      bookings!inner (status, check_in, check_out)
-    `)
+    .select(`booking_id, bookings!inner (status, check_in, check_out)`)
     .eq('room_id', roomId)
     .in('bookings.status', ['pending', 'confirmed', 'reminded']);
 
-  // Filter for actual date overlap
   const overlapCount = (overlapping || []).filter((br: any) => {
-    const bCheckIn = br.bookings.check_in;
-    const bCheckOut = br.bookings.check_out;
-    return bCheckIn < checkOut && bCheckOut > checkIn;
+    const bIn = br.bookings.check_in;
+    const bOut = br.bookings.check_out;
+    return bIn < checkOut && bOut > checkIn;
   }).length;
 
   // 3. Check blocked dates
@@ -48,19 +80,13 @@ export async function checkAvailability(
     .gte('blocked_date', checkIn)
     .lt('blocked_date', checkOut);
 
-  const hasBlocked = (blocked || []).length > 0;
-
-  // 4. Calculate remaining
   const remaining = room.total_inventory - overlapCount;
-  const available = remaining > 0 && !hasBlocked;
+  const available = remaining > 0 && (blocked || []).length === 0;
 
-  // 5. Calculate pricing
-  const { pricePerNight, totalPrice } = await calculatePrice(roomId, checkIn, checkOut);
-
-  // 6. Get min nights
+  // 4. Get price and min-nights from the check-in season
   const { data: seasonRule } = await supabase
     .from('seasonal_rules')
-    .select('min_nights')
+    .select('min_nights, price_per_person')
     .lte('start_date', checkIn)
     .gte('end_date', checkIn)
     .limit(1)
@@ -70,60 +96,7 @@ export async function checkAvailability(
     room_id: roomId,
     available,
     remaining,
-    price_per_night: pricePerNight,
-    total_price: totalPrice,
-    min_nights: seasonRule?.min_nights || 2,
-  };
-}
-
-/**
- * Calculate the price for a room over a date range.
- * Uses seasonal pricing if available, with per-night calculation
- * to handle bookings that span multiple seasons.
- */
-export async function calculatePrice(
-  roomId: string,
-  checkIn: string,
-  checkOut: string
-): Promise<{ pricePerNight: number; totalPrice: number; nights: number }> {
-  const supabase = createAdminClient();
-  const nights = Math.round(
-    (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / 86400000
-  );
-
-  // Get all seasonal pricing for this room
-  const { data: allPricing } = await supabase
-    .from('seasonal_pricing')
-    .select(`
-      price_per_night,
-      seasonal_rules!inner (start_date, end_date)
-    `)
-    .eq('room_id', roomId);
-
-  // Calculate total by checking each night
-  let total = 0;
-  let firstNightPrice = 0;
-  const currentDate = new Date(checkIn);
-  const endDate = new Date(checkOut);
-
-  while (currentDate < endDate) {
-    const dateStr = currentDate.toISOString().split('T')[0];
-
-    // Find matching season
-    const match = (allPricing || []).find((p: any) => {
-      return dateStr >= p.seasonal_rules.start_date && dateStr <= p.seasonal_rules.end_date;
-    });
-
-    const nightPrice = match ? match.price_per_night : 0;
-    total += nightPrice;
-    if (firstNightPrice === 0) firstNightPrice = nightPrice;
-
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-
-  return {
-    pricePerNight: firstNightPrice,
-    totalPrice: total,
-    nights,
+    price_per_person_per_night: seasonRule?.price_per_person ?? 0,
+    min_nights: seasonRule?.min_nights ?? 2,
   };
 }

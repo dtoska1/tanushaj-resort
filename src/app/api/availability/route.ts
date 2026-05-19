@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { checkAvailability } from '@/lib/availability';
+import { checkAvailability, calculateBookingPrice } from '@/lib/availability';
 import { createAdminClient } from '@/lib/supabase/server';
 
 export async function GET(request: Request) {
@@ -7,6 +7,7 @@ export async function GET(request: Request) {
   const roomIds = searchParams.get('rooms')?.split(',') || [];
   const checkIn = searchParams.get('check_in');
   const checkOut = searchParams.get('check_out');
+  const totalGuests = Number(searchParams.get('total_guests') ?? 0);
 
   if (!checkIn || !checkOut) {
     return NextResponse.json({ error: 'check_in and check_out required' }, { status: 400 });
@@ -26,9 +27,16 @@ export async function GET(request: Request) {
     }
   }
 
-  const results = await Promise.all(
-    roomIds.map(id => checkAvailability(id, checkIn, checkOut))
-  );
+  const [roomResults, priceResult] = await Promise.all([
+    Promise.all(roomIds.map(id => checkAvailability(id, checkIn, checkOut))),
+    totalGuests >= 2
+      ? calculateBookingPrice(checkIn, checkOut, totalGuests)
+      : Promise.resolve(null),
+  ]);
 
-  return NextResponse.json(results);
+  return NextResponse.json({
+    rooms: roomResults,
+    total_price: priceResult?.total ?? null,
+    breakdown: priceResult?.breakdown ?? null,
+  });
 }
