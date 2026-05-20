@@ -7,9 +7,26 @@ interface NavbarProps {
   onBookNow: () => void;
 }
 
+const navLinks = [
+  { label: 'About', href: '/about', sectionId: 'about' },
+  { label: 'Facilities', href: '/facilities', sectionId: 'amenities' },
+  { label: 'Rooms', href: '/rooms', sectionId: 'rooms' },
+  { label: 'Offers', href: '/offers', sectionId: 'offers' },
+  { label: 'Contact', href: '/contact', sectionId: 'contact' },
+];
+
+function scrollToSection(sectionId: string, href: string) {
+  const el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+    window.history.pushState(null, '', href);
+  }
+}
+
 export default function Navbar({ onBookNow }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -17,13 +34,31 @@ export default function Navbar({ onBookNow }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Facilities', href: '#amenities' },
-    { label: 'Rooms', href: '#rooms' },
-    { label: 'Offers', href: '#offers' },
-    { label: 'Contact', href: '#contact' },
-  ];
+  // Scrollspy: update URL as sections scroll into view
+  useEffect(() => {
+    const sections = navLinks
+      .map(l => ({ id: l.sectionId, href: l.href }))
+      .map(({ id, href }) => ({ el: document.getElementById(id), id, href }))
+      .filter(({ el }) => el != null) as Array<{ el: HTMLElement; id: string; href: string }>;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const match = sections.find(s => s.el === entry.target);
+            if (match) {
+              setActiveSection(match.id);
+              window.history.replaceState(null, '', match.href);
+            }
+          }
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    sections.forEach(({ el }) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -45,7 +80,11 @@ export default function Navbar({ onBookNow }: NavbarProps) {
         }}
       >
         {/* Logo */}
-        <a href="#" style={{ display: 'flex', alignItems: 'center' }}>
+        <a
+          href="/"
+          onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); window.history.pushState(null, '', '/'); }}
+          style={{ display: 'flex', alignItems: 'center' }}
+        >
           <Image
             src="https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
             alt="Tanushaj Beach Resort"
@@ -74,28 +113,32 @@ export default function Navbar({ onBookNow }: NavbarProps) {
           }}
           className="nav-links-desktop"
         >
-          {navLinks.map(link => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                style={{
-                  fontSize: '0.68rem',
-                  fontWeight: 400,
-                  letterSpacing: '0.22em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(245,240,232,.55)',
-                  textDecoration: 'none',
-                  transition: 'color .3s',
-                }}
-                onMouseEnter={e => ((e.target as HTMLAnchorElement).style.color = 'var(--sand)')}
-                onMouseLeave={e =>
-                  ((e.target as HTMLAnchorElement).style.color = 'rgba(245,240,232,.55)')
-                }
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map(link => {
+            const isActive = activeSection === link.sectionId;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={e => { e.preventDefault(); scrollToSection(link.sectionId, link.href); }}
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 400,
+                    letterSpacing: '0.22em',
+                    textTransform: 'uppercase',
+                    color: isActive ? 'var(--sand)' : 'rgba(245,240,232,.55)',
+                    textDecoration: 'none',
+                    transition: 'color .3s',
+                  }}
+                  onMouseEnter={e => ((e.target as HTMLAnchorElement).style.color = 'var(--sand)')}
+                  onMouseLeave={e =>
+                    ((e.target as HTMLAnchorElement).style.color = isActive ? 'var(--sand)' : 'rgba(245,240,232,.55)')
+                  }
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Book Now CTA */}
@@ -122,15 +165,9 @@ export default function Navbar({ onBookNow }: NavbarProps) {
             border: 'none',
           }}
         >
-          <span
-            style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }}
-          />
-          <span
-            style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }}
-          />
-          <span
-            style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }}
-          />
+          <span style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }} />
+          <span style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }} />
+          <span style={{ display: 'block', width: 22, height: 1, background: 'var(--cream)' }} />
         </button>
       </nav>
 
@@ -171,7 +208,11 @@ export default function Navbar({ onBookNow }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              onClick={() => setMenuOpen(false)}
+              onClick={e => {
+                e.preventDefault();
+                setMenuOpen(false);
+                scrollToSection(link.sectionId, link.href);
+              }}
               style={{
                 fontFamily: 'var(--ff-display)',
                 fontSize: '2rem',

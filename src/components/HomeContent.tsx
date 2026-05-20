@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './layout/Navbar';
 import Footer from './layout/Footer';
 import Hero from './home/Hero';
@@ -10,10 +10,25 @@ import Rooms from './home/Rooms';
 import Offers from './home/Offers';
 import CTAStrip from './home/CTAStrip';
 import ContactSection from './home/ContactSection';
+import FAQ from './home/FAQ';
 import BookingOverlay from './booking/BookingOverlay';
 
-export default function HomeContent({ minPricePerPerson }: { minPricePerPerson?: number }) {
+interface HomeContentProps {
+  minPricePerPerson?: number;
+  initialSection?: string;
+}
+
+export default function HomeContent({ minPricePerPerson, initialSection }: HomeContentProps) {
   const [bookingOpen, setBookingOpen] = useState(false);
+
+  useEffect(() => {
+    if (!initialSection) return;
+    const el = document.getElementById(initialSection);
+    if (el) {
+      const timer = setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 120);
+      return () => clearTimeout(timer);
+    }
+  }, [initialSection]);
 
   return (
     <>
@@ -25,6 +40,7 @@ export default function HomeContent({ minPricePerPerson }: { minPricePerPerson?:
         <Rooms onBookNow={() => setBookingOpen(true)} minPricePerPerson={minPricePerPerson} />
         <Offers />
         <CTAStrip onBookNow={() => setBookingOpen(true)} />
+        <FAQ />
         <ContactSection />
       </main>
       <Footer />

@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 
 export default function Footer() {
@@ -110,11 +112,11 @@ export default function Footer() {
         <FooterCol
           title="Explore"
           links={[
-            { label: 'About Us', href: '#about' },
-            { label: 'Facilities', href: '#amenities' },
-            { label: 'Rooms & Suites', href: '#rooms' },
-            { label: 'Special Offers', href: '#offers' },
-            { label: 'Contact', href: '#contact' },
+            { label: 'About Us', href: '/about', sectionId: 'about' },
+            { label: 'Facilities', href: '/facilities', sectionId: 'amenities' },
+            { label: 'Rooms & Suites', href: '/rooms', sectionId: 'rooms' },
+            { label: 'Special Offers', href: '/offers', sectionId: 'offers' },
+            { label: 'Contact', href: '/contact', sectionId: 'contact' },
           ]}
         />
 
@@ -122,10 +124,10 @@ export default function Footer() {
         <FooterCol
           title="Information"
           links={[
-            { label: 'Reservation Policy', href: '#contact' },
-            { label: 'Cancellation Policy', href: '#contact' },
-            { label: 'Getting Here', href: '#contact' },
-            { label: 'Activities Nearby', href: '#amenities' },
+            { label: 'Reservation Policy', href: '/contact', sectionId: 'contact' },
+            { label: 'Cancellation Policy', href: '/contact', sectionId: 'contact' },
+            { label: 'Getting Here', href: '/contact', sectionId: 'contact' },
+            { label: 'Activities Nearby', href: '/facilities', sectionId: 'amenities' },
           ]}
         />
 
@@ -217,7 +219,13 @@ export default function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+function FooterCol({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string; sectionId?: string }[];
+}) {
   return (
     <div>
       <h4
@@ -237,6 +245,18 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
           <li key={link.label} style={{ marginBottom: 10 }}>
             <a
               href={link.href}
+              onClick={
+                link.sectionId
+                  ? e => {
+                      e.preventDefault();
+                      const el = document.getElementById(link.sectionId!);
+                      if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                        window.history.pushState(null, '', link.href);
+                      }
+                    }
+                  : undefined
+              }
               style={{
                 fontSize: '0.78rem',
                 fontWeight: 300,
