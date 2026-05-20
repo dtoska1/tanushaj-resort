@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
 import type { Room, AvailabilityResponse } from '@/types';
 
 // ─── Min-nights client helper ─────────────────────────────────────────────────
@@ -69,7 +71,8 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState<string | undefined>(undefined);
+  const [phoneValid, setPhoneValid] = useState(true);
   const [country, setCountry] = useState('');
 
   // UI state
@@ -107,6 +110,8 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
       setQuote(null);
       setError(null);
       setSubmitting(false);
+      setPhone(undefined);
+      setPhoneValid(true);
       const now = new Date();
       setCalBaseMonth(now.getMonth());
       setCalBaseYear(now.getFullYear());
@@ -252,7 +257,9 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
 
   // ── Submit booking ────────────────────────────────────────────────────────
   async function handleSubmit() {
-    if (!firstName.trim() || !lastName.trim() || !email.trim() || !phone.trim() || !country) {
+    const phoneOk = !!phone && isPossiblePhoneNumber(phone);
+    if (!phoneOk) setPhoneValid(false);
+    if (!firstName.trim() || !lastName.trim() || !email.trim() || !phoneOk || !country) {
       triggerShake();
       setError('Please fill in all required fields.');
       return;
@@ -705,13 +712,22 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                   />
                 </FormField>
                 <FormField label="Phone Number" required>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={e => setPhone(e.target.value)}
-                    placeholder="+355 69 ..."
-                    className="bk-input"
-                  />
+                  <div className={`bk-phone-wrap${!phoneValid ? ' bk-phone-invalid' : ''}`}>
+                    <PhoneInput
+                      defaultCountry="AL"
+                      international
+                      value={phone}
+                      onChange={val => { setPhone(val); if (val) setPhoneValid(isPossiblePhoneNumber(val)); }}
+                      onBlur={() => setPhoneValid(!phone || isPossiblePhoneNumber(phone))}
+                      placeholder="+355 69 707 ..."
+                      className="bk-phone-input"
+                    />
+                  </div>
+                  {!phoneValid && (
+                    <p style={{ fontSize: '.7rem', color: '#c0776a', marginTop: '.35rem' }}>
+                      Please enter a valid phone number.
+                    </p>
+                  )}
                 </FormField>
                 <FormField label="Country" required>
                   <select
@@ -887,6 +903,35 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
         @media (max-width: 600px) {
           .form-grid { grid-template-columns: 1fr !important; }
         }
+        /* ── Phone input overrides ── */
+        .bk-phone-wrap {
+          width: 100%; background: var(--bg-warm); border: 1px solid var(--border);
+          transition: border-color .3s; display: flex; align-items: center;
+        }
+        .bk-phone-wrap:focus-within { border-color: var(--sand); }
+        .bk-phone-invalid { border-color: #c0776a !important; }
+        .bk-phone-input { width: 100%; display: flex; align-items: center; }
+        .bk-phone-input .PhoneInputCountry {
+          padding: 0 .75rem; border-right: 1px solid var(--border);
+          margin: 0; height: 100%; display: flex; align-items: center;
+        }
+        .bk-phone-input .PhoneInputCountrySelect {
+          background: var(--bg-warm); color: var(--cream); border: none; outline: none;
+          font-family: var(--ff-body); font-size: .85rem; cursor: pointer;
+          appearance: none; padding-right: 1.2rem;
+        }
+        .bk-phone-input .PhoneInputCountrySelectArrow {
+          border-color: var(--text-muted); opacity: 1; margin-left: .4rem;
+        }
+        .bk-phone-input .PhoneInputInput {
+          flex: 1; padding: .85rem 1rem; background: transparent; border: none;
+          color: var(--cream); font-family: var(--ff-body); font-size: .85rem; outline: none;
+        }
+        .bk-phone-input .PhoneInputInput::placeholder { color: var(--text-dim); }
+        .bk-phone-input .PhoneInputCountryIcon {
+          width: 22px; height: 15px; border-radius: 1px; overflow: hidden;
+        }
+        .bk-phone-input .PhoneInputCountryIcon--border { box-shadow: none; }
       `}</style>
     </div>
   );
