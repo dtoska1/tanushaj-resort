@@ -62,7 +62,7 @@ export default function Footer() {
               },
               {
                 label: 'Instagram',
-                href: 'https://www.instagram.com/tanushaj_beach_resort/',
+                href: 'https://www.instagram.com/tanushajbeachresort?igsh=MXdoamRtbGVoYWo3aQ==',
                 icon: (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
