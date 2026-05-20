@@ -13,6 +13,7 @@ const navLinks = [
   { label: 'Rooms', href: '/rooms', sectionId: 'rooms' },
   { label: 'Offers', href: '/offers', sectionId: 'offers' },
   { label: 'Contact', href: '/contact', sectionId: 'contact' },
+  { label: 'FAQ', href: '/faq', sectionId: 'faq' },
 ];
 
 function scrollToSection(sectionId: string, href: string) {

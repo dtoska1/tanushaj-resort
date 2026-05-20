@@ -10,6 +10,7 @@ const SECTION_MAP: Record<string, string> = {
   offers: 'offers',
   about: 'about',
   contact: 'contact',
+  faq: 'faq',
 };
 
 const faqSchema = JSON.stringify({

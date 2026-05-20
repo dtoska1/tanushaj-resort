@@ -197,7 +197,6 @@ function buildReceptionAlertHtml(booking: any, guest: any, roomList: string) {
               ${ROW('Name', `${guest.first_name} ${guest.last_name}`)}
               ${ROW('Email', guest.email)}
               ${ROW('Phone', guest.phone)}
-              ${ROW('Country', guest.country || '&mdash;')}
             </table>
           </td></tr>
         </table>

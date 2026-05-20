@@ -19,7 +19,7 @@ const BookingSchema = z.object({
     last_name: z.string().min(1).max(100),
     email: z.string().email(),
     phone: z.string().min(5).max(30),
-    country: z.string().min(1).max(100),
+    country: z.string().max(100).optional(),
   }),
 });
 
