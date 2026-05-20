@@ -20,6 +20,8 @@ export default function Hero({ onBookNow }: HeroProps) {
     >
       {/* Background */}
       <div
+        role="img"
+        aria-label="Aerial view of Tanushaj Beach Resort and private beach on the Adriatic coast, Shëngjin Albania"
         style={{
           position: 'absolute',
           inset: 0,
@@ -46,7 +48,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           animation: 'heroFadeUp 1.4s var(--ease) both',
         }}
       >
-        <p
+        <h1
           style={{
             fontSize: '0.68rem',
             fontWeight: 400,
@@ -57,9 +59,9 @@ export default function Hero({ onBookNow }: HeroProps) {
             opacity: 0.8,
           }}
         >
-          4★ Resort · Shëngjin, Albania
-        </p>
-        <h1
+          Tanushaj Beach Resort — 4-Star Hotel in Shëngjin, Albania
+        </h1>
+        <p
           style={{
             fontFamily: 'var(--ff-display)',
             fontSize: 'clamp(3rem, 7vw, 5.5rem)',
@@ -72,7 +74,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           Sun, Sea
           <br />
           <em style={{ fontStyle: 'italic', color: 'var(--text-muted)' }}>&amp; Serenity</em>
-        </h1>
+        </p>
         <p
           style={{
             fontFamily: 'var(--ff-display)',

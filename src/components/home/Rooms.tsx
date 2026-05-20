@@ -16,6 +16,7 @@ const rooms = [
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Room Service'],
     maxGuests: 4,
     img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg',
+    imgAlt: 'Deluxe Suite interior at Tanushaj Beach Resort — spacious room for 4 guests with balcony, Shëngjin Albania',
     delay: '',
   },
   {
@@ -25,6 +26,7 @@ const rooms = [
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Wardrobe'],
     maxGuests: 2,
     img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5225-scaled.jpg',
+    imgAlt: 'Standard Suite with sea view at Tanushaj Beach Resort — double room with balcony, Shëngjin Albania',
     delay: 'reveal-d1',
   },
   {
@@ -34,6 +36,7 @@ const rooms = [
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Wardrobe'],
     maxGuests: 2,
     img: 'https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1557-scaled.jpg',
+    imgAlt: 'Standard Double Room at Tanushaj Beach Resort — classic double room with private bathroom, Shëngjin Albania',
     delay: 'reveal-d2',
   },
   {
@@ -43,6 +46,7 @@ const rooms = [
     features: ['A/C', 'Private Bathroom', 'Balcony', 'Room Service'],
     maxGuests: 3,
     img: 'https://tanushaj-beachresort.com/wp-content/uploads/2023/08/2V2A1615-scaled.jpg',
+    imgAlt: 'Triple Room at Tanushaj Beach Resort — family room for 3 guests with balcony, Shëngjin Albania',
     delay: 'reveal-d3',
   },
 ];
@@ -136,7 +140,7 @@ function RoomCard({
       >
         <Image
           src={room.img}
-          alt={room.name}
+          alt={room.imgAlt}
           fill
           style={{ objectFit: 'cover', transition: 'transform .6s var(--ease)' }}
           className="room-thumb-img"
