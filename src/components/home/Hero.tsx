@@ -59,7 +59,7 @@ export default function Hero({ onBookNow }: HeroProps) {
             opacity: 0.8,
           }}
         >
-          Tanushaj Beach Resort — 4-Star Hotel in Shëngjin, Albania
+          Tanushaj Beach Resort
         </h1>
         <p
           style={{
@@ -85,7 +85,7 @@ export default function Hero({ onBookNow }: HeroProps) {
             marginBottom: '3.5rem',
           }}
         >
-          Your perfect escape on the Adriatic coast
+          4-Star Hotel in Shëngjin, Albania
         </p>
         <button
           onClick={onBookNow}
