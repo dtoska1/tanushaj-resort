@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
-const OG_IMAGE = 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg';
+const OG_IMAGE = 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanushajresort.com'),
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 2560,
-        height: 1440,
+        width: 1200,
+        height: 630,
         alt: 'Aerial view of Tanushaj Beach Resort on the Adriatic coast, Shëngjin Albania',
       },
     ],

@@ -21,12 +21,12 @@ export default function Hero({ onBookNow }: HeroProps) {
       {/* Background */}
       <div
         role="img"
-        aria-label="Aerial view of Tanushaj Beach Resort and private beach on the Adriatic coast, Shëngjin Albania"
+        aria-label="Tanushaj Beach Resort aerial view — 4-star hotel in Shëngjin, Albania"
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            "url('https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg') center/cover no-repeat",
+            "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg') center/cover no-repeat",
         }}
       />
       <div

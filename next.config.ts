@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
         hostname: 'tanushajresort.com',
         pathname: '/wp-content/uploads/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'xsvzhvtrfmzozojsbigw.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
     ],
   },
 };
