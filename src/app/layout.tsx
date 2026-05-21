@@ -22,11 +22,11 @@ const OG_IMAGE = 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJ
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanushajresort.com'),
-  title: 'Tanushaj Beach Resort — 4-Star Hotel in Shëngjin, Albania',
+  title: 'Tanushaj Beach Resort',
   description:
     'A 4-star beach resort on the Adriatic coast of northern Albania. Private beach, outdoor pool, half board dining. Reserve your stay online.',
   openGraph: {
-    title: 'Tanushaj Beach Resort — 4-Star Hotel in Shëngjin, Albania',
+    title: 'Tanushaj Beach Resort',
     description: 'Sun, Sea & Serenity — your perfect escape on the Adriatic coast of northern Albania.',
     url: 'https://tanushajresort.com',
     siteName: 'Tanushaj Beach Resort',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tanushaj Beach Resort — 4-Star Hotel in Shëngjin, Albania',
+    title: 'Tanushaj Beach Resort',
     description: 'Sun, Sea & Serenity — your perfect escape on the Adriatic coast of northern Albania.',
     images: [OG_IMAGE],
   },
