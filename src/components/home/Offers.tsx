@@ -5,19 +5,19 @@ import Image from 'next/image';
 
 const offers = [
   {
-    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/499863075_588416040945160_3698134403500410646_n.jpg',
+    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-unum-festival.jpg',
     date: 'May 2025',
     title: 'Special Offer for UNUM Festival',
     delay: '',
   },
   {
-    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/494919068_574165025703595_7313499576792011435_n.jpg',
+    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-4-days.jpg',
     date: 'May 2025',
     title: '4 Days for the Soul — Spring Escape',
     delay: 'reveal-d1',
   },
   {
-    img: 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg',
+    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-1-may.jpg',
     date: 'Summer 2025',
     title: 'Early Summer — Best Available Rate',
     delay: 'reveal-d2',

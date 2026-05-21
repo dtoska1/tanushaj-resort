@@ -342,12 +342,12 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
             position: 'absolute',
             inset: 0,
             backgroundImage: `url('${step === 1
-              ? 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg'
+              ? 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg'
               : step === 2
               ? (selectedRoomId
                   ? rooms.find(r => r.id === selectedRoomId)?.images?.[0] ??
-                    'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg'
-                  : 'https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DB__5092-1-scaled.jpg')
+                    'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/room-deluxe-suite.jpg'
+                  : 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/room-deluxe-suite.jpg')
               : 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/orchid-sea.jpg'
             }')`,
             backgroundSize: 'cover',

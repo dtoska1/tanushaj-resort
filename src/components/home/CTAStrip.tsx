@@ -13,7 +13,7 @@ export default function CTAStrip({ onBookNow }: CTAStripProps) {
         textAlign: 'center',
         overflow: 'hidden',
         background:
-          "url('https://tanushaj-beachresort.com/wp-content/uploads/2025/05/DJI_0178-scaled.jpg') center/cover",
+          "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg') center/cover",
       }}
     >
       <div

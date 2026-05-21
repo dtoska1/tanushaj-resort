@@ -26,7 +26,7 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <Image
-            src="https://tanushaj-beachresort.com/wp-content/uploads/2025/05/Logo-Tanshaj-_1-e1746532169725.png"
+            src="https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/logo.png"
             alt="Tanushaj Beach Resort"
             width={160}
             height={48}
