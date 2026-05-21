@@ -8,10 +8,6 @@ export const faqItems = [
     a: 'All room rates include half board (breakfast and dinner). Private beach access and outdoor pool use are complimentary for all guests throughout your stay.',
   },
   {
-    q: 'What are the check-in and check-out times?',
-    a: 'Check-in begins at 14:00 (2:00 PM). Check-out times are confirmed at time of booking and may vary. Please contact reception if you have specific timing requirements — we are happy to accommodate where possible.',
-  },
-  {
     q: 'How do I make a reservation?',
     a: 'You can reserve your stay directly on our website using the Book Now button. Our reception team will confirm your reservation by email within 24 hours. For group bookings or special requests, call +355 69 707 7775.',
   },

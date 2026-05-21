@@ -82,8 +82,6 @@ const lodgingSchema = JSON.stringify({
     { '@type': 'LocationFeatureSpecification', name: 'Free Parking', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Wi-Fi', value: true },
   ],
-  checkinTime: '14:00',
-  checkoutTime: '12:00',
   priceRange: '€€',
   image: OG_IMAGE,
   sameAs: [
