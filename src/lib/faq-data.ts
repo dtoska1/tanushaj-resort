@@ -9,7 +9,7 @@ export const faqItems = [
   },
   {
     q: 'What are the check-in and check-out times?',
-    a: 'Check-in is from 14:00 (2:00 PM) and check-out is by 12:00 (noon). Early check-in and late check-out may be arranged subject to availability — please contact reception in advance.',
+    a: 'Check-in begins at 14:00 (2:00 PM). Check-out times are confirmed at time of booking and may vary. Please contact reception if you have specific timing requirements — we are happy to accommodate where possible.',
   },
   {
     q: 'How do I make a reservation?',

@@ -702,6 +702,7 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
                   <PhoneInput
                     defaultCountry="AL"
                     international
+                    countryCallingCodeEditable={false}
                     value={phone}
                     onChange={val => { setPhone(val); if (val) setPhoneValid(isPossiblePhoneNumber(val)); }}
                     onBlur={() => setPhoneValid(!phone || isPossiblePhoneNumber(phone))}

@@ -12,8 +12,8 @@ const navLinks = [
   { label: 'Facilities', href: '/facilities', sectionId: 'amenities' },
   { label: 'Rooms', href: '/rooms', sectionId: 'rooms' },
   { label: 'Offers', href: '/offers', sectionId: 'offers' },
-  { label: 'Contact', href: '/contact', sectionId: 'contact' },
   { label: 'FAQ', href: '/faq', sectionId: 'faq' },
+  { label: 'Contact', href: '/contact', sectionId: 'contact' },
 ];
 
 function scrollToSection(sectionId: string, href: string) {

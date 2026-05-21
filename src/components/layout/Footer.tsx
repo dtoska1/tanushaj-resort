@@ -116,8 +116,8 @@ export default function Footer() {
             { label: 'Facilities', href: '/facilities', sectionId: 'amenities' },
             { label: 'Rooms & Suites', href: '/rooms', sectionId: 'rooms' },
             { label: 'Special Offers', href: '/offers', sectionId: 'offers' },
-            { label: 'Contact', href: '/contact', sectionId: 'contact' },
             { label: 'FAQ', href: '/faq', sectionId: 'faq' },
+            { label: 'Contact', href: '/contact', sectionId: 'contact' },
           ]}
         />
 
