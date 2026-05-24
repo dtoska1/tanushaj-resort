@@ -52,7 +52,8 @@ Built with AI-assisted development using Claude Code as a pair-programming partn
 
 ## Contact
 
-Dion T- Built in 2026.
+Dion Toska - dion.tosk@gmail.com
+Built in 2026.
 
 ## License
 
