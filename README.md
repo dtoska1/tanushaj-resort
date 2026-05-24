@@ -1,79 +1,59 @@
+
 # Tanushaj Beach Resort
 
-A custom hotel reservation system and marketing site, built and 
-deployed for a 4-star resort on the Adriatic coast of Albania.
+A custom hotel reservation system and marketing site, built and deployed for a 4-star resort on the Adriatic coast of Albania.
 
-🔗 **Live site:** https://tanushajresort.com
+🔗 **Live site:** [tanushajresort.com](https://tanushajresort.com)
 
 ---
 
 ## Overview
 
-Built end-to-end: design, frontend, custom reservation system, 
-admin dashboard, transactional emails, SEO foundation, and 
-deployment infrastructure. Replaced an aging WordPress site, 
-giving the resort a fully owned booking system with no per-
-reservation fees from third parties.
+End-to-end build: design, frontend, custom reservation system, admin dashboard, transactional emails, SEO foundation, and deployment infrastructure. Replaced an aging WordPress site, giving the resort a fully owned booking system with no per-reservation fees from third parties.
+
+Live and taking real reservations from guests across Albania, Kosovo, and the wider European market.
 
 ## Key Features
 
-- **Custom 4-step booking flow** with date logic, guest capacity 
-  rules, and seasonal pricing
-- **Admin dashboard** with two-stage approval workflow (guest 
-  submits → reception approves/rejects)
-- **5 automated transactional emails** (guest confirmation, 
-  reception alert, approval/rejection, day-before reminder)
-- **Seasonal pricing engine** with configurable rules and 
-  minimum-night requirements per season
-- **Mobile-first responsive design** with luxury hospitality 
-  aesthetic
-- **SEO-optimized** with structured data (Hotel/FAQ/Organization 
-  schema), valid sitemap, indexed and ranking on Google
+- **Custom multi-step booking flow** with date logic, guest capacity rules, and dynamic pricing
+- **Admin dashboard** with two-stage approval workflow (guest submits → reception reviews → confirmation)
+- **Automated transactional email pipeline** covering the full guest journey
+- **Seasonal pricing engine** with configurable rules and minimum-night requirements
+- **Mobile-first responsive design** with a luxury hospitality aesthetic
+- **SEO-optimized** with rich structured data, valid sitemap, and indexed on Google
 
 ## Tech Stack
 
-- **Frontend:** Next.js 15 (App Router), TypeScript, Tailwind CSS
-- **Database & Auth:** Supabase (PostgreSQL, Row Level Security, 
-  Auth)
-- **Email:** Resend with custom branded domain (DKIM, SPF, DMARC)
-- **Hosting:** Vercel with custom domain, edge functions
-- **DNS:** Cloudflare
-- **Email Hosting:** Zoho Mail for resort inbox
-
-## Architecture Highlights
-
-- **Row Level Security** on Supabase for guest data isolation 
-  between roles (authenticated vs admin)
-- **Server-side rendering** for SEO-critical pages
-- **No third-party booking widgets** — all booking flow built 
-  in-house for full design control and zero per-booking fees
-- **Static asset pipeline** through Supabase Storage for resort 
-  imagery
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS
+- **Backend & Database:** PostgreSQL with role-based access control
+- **Email Infrastructure:** Custom branded domain with full deliverability setup
+- **Hosting:** Cloud-deployed with global edge distribution
 
 ## What I Designed and Decided
 
 - Reservation system architecture and data model
-- Two-stage approval workflow (vs instant booking) — chosen for 
-  the resort's preference to manually screen guests
-- Pricing model (per-night base + seasonal multipliers, min-
-  nights enforcement)
+- Two-stage approval workflow chosen to give reception manual control over guest screening
+- Pricing logic combining base rates, seasonal multipliers, and night-count enforcement
 - Visual design and brand presentation
 - Email tone and structure for guest communications
 - SEO strategy and indexing approach
+- Production deployment, domain configuration, and ongoing operation
+
+## Project Highlights
+
+- **Real-world deployment** — live website with active reservations, not a demo
+- **Built solo, end-to-end** — design, architecture, implementation, deployment, and ongoing operation
+- **Production reliability** — automated email delivery, indexed by search engines, mobile-tested across devices
+- **First paid client project**
 
 ## Development Process
 
-Built with AI-assisted development using Claude Code as a 
-pair-programming partner. All architectural decisions, design 
-choices, and product direction are mine — AI accelerated 
-implementation while I directed and reviewed every change.
+Built with AI-assisted development using Claude Code as a pair-programming partner. All architectural decisions, product direction, and design choices are mine — AI accelerated implementation while I directed and reviewed every change.
 
-## Screenshots
+## Contact
 
-[Add 3-5 screenshots here: homepage, booking flow, admin 
-dashboard, mobile view, email template]
+Dion T- Built in 2026.
 
 ## License
 
-Source code published for portfolio reference. Not licensed for 
-reuse or redistribution.
+All rights reserved. Source code published for portfolio reference only — not licensed for reuse, modification, or redistribution.
