@@ -1,21 +1,11 @@
-# Tanushaj Beach Resort — Reservation System
+# Tanushaj Beach Resort
 
-Professional reservation system for Tanushaj Beach Resort, Shëngjin, Albania.
+Official website and online reservation system for **Tanushaj Beach Resort** — a 4-star beach resort located in Shëngjin, Albania on the Adriatic coast.
 
-## Quick Start
+## About
 
-```bash
-npm install
-cp .env.example .env.local   # fill in your keys
-npm run dev                   # http://localhost:3000
-```
+Tanushaj Beach Resort offers guests a private beach, outdoor pool, and half-board dining in the heart of northern Albania's coastline. This project is the resort's official web presence, allowing guests to browse the property and submit reservation requests directly online.
 
-## Setup
+## Live Site
 
-1. Create Supabase project → run SQL files in `supabase/migrations/`
-2. Create Resend account → verify domain → get API key
-3. Fill `.env.local` with all keys
-4. `npm run dev` to test locally
-5. `npx vercel --prod` to deploy
-
-See full documentation in the project plan document.
+[tanushajresort.com](https://tanushajresort.com)
