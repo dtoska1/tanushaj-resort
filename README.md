@@ -50,11 +50,7 @@ Live and taking real reservations from guests across Albania, Kosovo, and the wi
 
 Built with AI-assisted development using Claude Code as a pair-programming partner. All architectural decisions, product direction, and design choices are mine — AI accelerated implementation while I directed and reviewed every change.
 
-## Contact
-
-Dion Toska - dion.tosk@gmail.com
-Built in 2026.
-
 ## License
 
 All rights reserved. Source code published for portfolio reference only — not licensed for reuse, modification, or redistribution.
+Built in 2026.
