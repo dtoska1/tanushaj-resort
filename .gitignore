@@ -42,7 +42,6 @@ next-env.d.ts
 .env.local
 
 # DNS backup
-DNS BACKUP/
 DNS BACKUP‼️/
 
 # Internal dev docs
