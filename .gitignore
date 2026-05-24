@@ -41,6 +41,9 @@ yarn-error.log*
 next-env.d.ts
 .env.local
 
+# DNS backup
+DNS BACKUP/
+
 # Internal dev docs
 REPORT.md
 tanushaj-*.html
