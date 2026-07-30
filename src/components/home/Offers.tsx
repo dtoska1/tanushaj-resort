@@ -5,19 +5,19 @@ import Image from 'next/image';
 
 const offers = [
   {
-    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-unum-festival.jpg',
+    img: '/images/offer-unum-festival.webp',
     date: 'May 2025',
     title: 'Special Offer for UNUM Festival',
     delay: '',
   },
   {
-    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-4-days.jpg',
+    img: '/images/offer-4-days.webp',
     date: 'May 2025',
     title: '4 Days for the Soul — Spring Escape',
     delay: 'reveal-d1',
   },
   {
-    img: 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/offer-1-may.jpg',
+    img: '/images/offer-1-may.webp',
     date: 'Summer 2025',
     title: 'Early Summer — Best Available Rate',
     delay: 'reveal-d2',

@@ -26,7 +26,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           position: 'absolute',
           inset: 0,
           background:
-            "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg') center/cover no-repeat",
+            "url('/images/hero-aerial.webp') center/cover no-repeat",
         }}
       />
       <div

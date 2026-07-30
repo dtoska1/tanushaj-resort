@@ -87,7 +87,7 @@ export default function Navbar({ onBookNow }: NavbarProps) {
           style={{ display: 'flex', alignItems: 'center' }}
         >
           <Image
-            src="https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/logo.png"
+            src="/images/logo.webp"
             alt="Tanushaj Beach Resort"
             width={160}
             height={46}

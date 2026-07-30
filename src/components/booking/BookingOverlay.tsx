@@ -342,13 +342,13 @@ export default function BookingOverlay({ isOpen, onClose }: BookingOverlayProps)
             position: 'absolute',
             inset: 0,
             backgroundImage: `url('${step === 1
-              ? 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg'
+              ? '/images/hero-aerial.webp'
               : step === 2
               ? (selectedRoomId
                   ? rooms.find(r => r.id === selectedRoomId)?.images?.[0] ??
-                    'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/room-deluxe-suite.jpg'
-                  : 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/room-deluxe-suite.jpg')
-              : 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/orchid-sea.jpg'
+                    '/images/room-deluxe-suite.webp'
+                  : '/images/room-deluxe-suite.webp')
+              : '/images/orchid-sea.webp'
             }')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',

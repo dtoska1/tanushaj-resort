@@ -13,7 +13,7 @@ export default function CTAStrip({ onBookNow }: CTAStripProps) {
         textAlign: 'center',
         overflow: 'hidden',
         background:
-          "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg') center/cover",
+          "url('/images/hero-aerial.webp') center/cover",
       }}
     >
       <div

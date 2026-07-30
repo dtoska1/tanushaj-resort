@@ -50,7 +50,7 @@ export default function About() {
                 width: '80%',
                 height: '80%',
                 background:
-                  "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/about-main.jpg') center/cover",
+                  "url('/images/about-main.webp') center/cover",
               }}
             />
             <div
@@ -61,7 +61,7 @@ export default function About() {
                 width: '48%',
                 height: '48%',
                 background:
-                  "url('https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/facilities-collage.png') center/cover",
+                  "url('/images/facilities-collage.webp') center/cover",
                 border: '5px solid var(--bg-deep)',
               }}
             />

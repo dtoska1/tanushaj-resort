@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
-const OG_IMAGE = 'https://xsvzhvtrfmzozojsbigw.supabase.co/storage/v1/object/public/resort-images/hero-aerial.jpg';
+const OG_IMAGE = 'https://tanushajresort.com/images/og-hero.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tanushajresort.com'),
